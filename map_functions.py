@@ -53,11 +53,11 @@ def create_map_object():
     fig_dict["layout"].update(
         {'mapbox':{
             'style':"carto-darkmatter",
-            'zoom':4,
+            'zoom':3.7,
             'center':{
                 'lat':38,'lon':-96}}})
 
-    fig_dict["layout"].update({'height':1000})
+    fig_dict["layout"].update({'height':800})
 
     fig_dict["layout"].update({"hovermode":"closest"})
 
@@ -160,9 +160,13 @@ def create_map_object():
         
         frames.append(frame)
 
-    fig_dict["data"] = frames[0]["data"]
+    fig_dict["data"] = frames[-1]["data"]
 
-    fig_dict["frames"] = frames[1:]
+    # previously: fig_dict["data"] = frames[0]["data"]
+
+    fig_dict["frames"] = frames
+
+    # previously: fig_dict["frames"] = frames[1:]
 
     sliders_dict = {
         "active": 0,
@@ -201,6 +205,9 @@ def create_map_object():
         sliders_dict["steps"].append(slider_step)
 
     fig_dict["layout"].update({"sliders":[sliders_dict]})
+
+    fig_dict["layout"]["sliders"][0]["active"] = len(
+        fig_dict["frames"])-1
 
     # with open("fig_dict.json", "w") as f:
     #     json.dump(fig_dict, f)

@@ -59,8 +59,10 @@ layout = html.Div([
                 'margin-right':'2%','display':'inline-block'}
             ),
         html.Div(
-            html.Label("""Tip: Data selection will update after current
-            animation reaches final frame or is dragged to final frame"""),
+            html.Label("""Caution: Only update dropdown before animation 
+                starts or after animation ends, and not when it is paused."""),
+            # html.Label("""Tip: Data selection will update after current
+            # animation reaches final frame or is dragged to final frame"""),
             style={'display':'inline-block'}),
         ],
         style={'margin-top':'15px'}),

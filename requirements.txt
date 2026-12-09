@@ -31,6 +31,7 @@ frozenlist==1.4.0
 geographiclib==2.0
 geopy==2.3.0
 greenlet==2.0.2
+gunicorn==21.2.0
 holoviews==1.16.0
 hvplot==0.8.3
 idna==3.4

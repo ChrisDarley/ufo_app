@@ -1,0 +1,11 @@
+venv
+*.pyc
+.DS_Store
+.env
+
+# local-only
+env/
+__pycache__/
+ufo_viz.ini
+# raw NHGIS extracts (IPUMS terms restrict redistribution)
+pop_data/

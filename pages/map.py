@@ -53,7 +53,7 @@ layout = html.Div([
             style={'textAlign':'center'}
         )
     ]),
-    dcc.Loading(children=dcc.Graph(id='map')),
+    dcc.Loading(children=dcc.Graph(figure=go.Figure(fig_dict_unfiltered),id='map')),
     html.Div([
         html.Div([
             html.Label('Optional: Select State(s)', htmlFor='selected_states'),
@@ -83,14 +83,19 @@ layout = html.Div([
     ),
     html.Div([
         html.Div([html.Label(
-            'Tips')], style={'margin-bottom':'5px'}),
+            """Caution: Only update state dropdown and duration slider 
+            before animation starts or after animation ends, and not 
+            when it is paused.""")],
+            style={'margin-bottom':'5px', 'text-align':'center'}),
         html.Div([html.Label(
-            """1) Hover mouse over data points for description"""
-        )]),
-        html.Div([html.Label(
-            """2) Double click legend shapes to isolate \
-            and single click legend shapes to toggle"""
-            )]),
+            """Tips: Hover mouse over data points for description, double
+             click legend labels to isolate, and single click legend
+             labels to toggle.""")],
+            style={'text-align':'center'}),
+        # html.Div([html.Label(
+        #     """Tip: Double click legend labels to isolate \
+        #     and single click legend labels to toggle"""
+        #     )]),
         # html.Div([html.Label(
         #     """3) State and Duration updates will take effect after \
         #     slider reaches or is dragged to final year and Play button \
@@ -109,7 +114,8 @@ layout = html.Div([
 @callback(
     Output(component_id='map', component_property='figure'),
     Input(component_id='selected_states', component_property='value'),
-    Input(component_id='duration_interval', component_property='value')
+    Input(component_id='duration_interval', component_property='value'),
+    prevent_initial_call=True
 
 )
 def create_map(selected_states, duration_interval):
@@ -188,7 +194,11 @@ def create_map(selected_states, duration_interval):
     fig_dict_copy["layout"]["sliders"][0]["active"] = len(
         fig_dict_copy["frames"])-1
     # fig = go.Figure(fig_dict_copy)
-
-
+    
     return go.Figure(fig_dict_copy)
+    # return {
+    #     'data':go.Figure(fig_dict_copy).data,
+    #     'frames':go.Figure(fig_dict_copy).frames,
+    #     'layout':go.Figure(fig_dict_copy).layout        
+        # }
 

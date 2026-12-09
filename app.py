@@ -1,11 +1,16 @@
 import dash
 from dash import Dash, html, dcc
 from populate_data import populate
+# import flask
 
 # data should already be populated for production app
 populate()
 
+# server = flask.Flask(__name__) # define flask app.server
+
 app = Dash(__name__, use_pages=True)
+
+# server = app.server
 
 style = {
     'display':'inline-block',

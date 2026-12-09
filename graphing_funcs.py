@@ -129,7 +129,7 @@ def update_graph_2(tweaked, country):
         fig_dict["frames"].append(frame)
         slider_step = {"args": [
             [str(year)],
-            {"frame": {"duration": 300, "redraw": False},
+            {"frame": {"duration": 300, "redraw": True},
             "mode": "immediate",
             "transition": {"duration": 300}}
             ],
