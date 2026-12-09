@@ -9,3 +9,5 @@ __pycache__/
 ufo_viz.ini
 # raw NHGIS extracts (IPUMS terms restrict redistribution)
 pop_data/
+# derived from NHGIS data (see DATA_SOURCES.md); regenerate with populate_data.py
+population_fips.csv
